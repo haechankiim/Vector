@@ -1,6 +1,5 @@
 import {predict,indicators,score,outcome} from './model.mjs'
-import {readFileSync} from 'node:fs'
-const archive=JSON.parse(readFileSync(new URL('news-factors.json',import.meta.url)))
+import archive from './news-factors.json' with {type:'json'}
 const cap=(x,limit=1)=>Math.max(-limit,Math.min(limit,x))
 const best=p=>p.indexOf(Math.max(...p))
 export const reference=s=>s.endsWith('.KS')?'^KS11':s.endsWith('.KQ')?'^KQ11':s==='BTC-USD'?'ETH-USD':/-(USD|KRW|EUR)$/.test(s)?'BTC-USD':s==='^GSPC'?'^IXIC':'^GSPC'
