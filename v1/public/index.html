@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VECTOR · 퀀트 터미널</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="/vendor/chart.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/"><img src="/logo.svg" width="32" alt="">VECTOR</a>
+<nav><button class="active" id="home">터미널</button><button id="logNav">신호 기록</button><button id="modelNav">모델 검증</button></nav>
+<div class="search"><i data-icon="search"></i><input id="ticker" placeholder="종목명 또는 티커 검색" aria-label="종목 검색" autocomplete="off" spellcheck="false"><kbd>/</kbd><div class="popover" id="results" hidden></div></div>
+<div class="tools"><button id="auto" title="시세 30초 · 뉴스 2분 · 시장 지표 5분마다 갱신"><b class="dot"></b><span>자동 갱신</span></button><button id="refresh" title="새로고침"><i data-icon="refresh-cw"></i></button><button id="help" title="사용 가이드"><i data-icon="circle-help"></i></button></div>
+</div></header>
+<section class="market"><div id="tape" class="wrap">시장 지표 불러오는 중…</div></section>
+<main class="wrap">
+<div id="notice" hidden></div>
+<div class="grid">
+<div class="left">
+<section id="terminal" class="card">
+<div class="instrument">
+<div class="titleline"><button id="favorite" aria-label="관심 종목에 추가"><i data-icon="star"></i></button><h1 id="symbol">NVDA</h1><strong id="name"></strong><span id="exchange"></span></div>
+<div class="quote"><div id="price">—</div><span id="currency"></span><b id="change"></b><div id="asof"></div></div>
+</div>
+<div class="toolbar">
+<div class="segment" id="interval"><button data-i="15m">15분</button><button data-i="1h">1시간</button><button data-i="1d" class="on">일봉</button></div>
+<span class="divider"></span>
+<button id="signals" class="toggle on"><i data-icon="activity"></i>매매 신호</button>
+<button id="events" class="toggle on"><i data-icon="newspaper"></i>이벤트</button>
+<div class="indicator"><button id="settings"><i data-icon="sliders-horizontal"></i>지표<i data-icon="chevron-down"></i></button><div class="popover" id="options" hidden>
+<label><input type="checkbox" id="ema9" checked>EMA 9</label>
+<label><input type="checkbox" id="ema21" checked>EMA 21</label>
+<label><input type="checkbox" id="vol" checked>거래량</label>
+<label><input type="checkbox" id="atr">ATR 추적선</label></div></div>
+<button id="reset" title="차트 위치 초기화"><i data-icon="rotate-ccw"></i></button>
+<button id="expand" title="차트 확대"><i data-icon="expand"></i></button>
+</div>
+<div id="legend"></div>
+<div id="canvas"><div id="chart"></div><div id="pins"></div><div id="loading"><span></span>시세를 불러오고 있습니다</div></div>
+<div id="context"></div>
+<div class="chartfoot"><div id="ranges"><button data-n="30">30봉</button><button data-n="60">60봉</button><button class="on" data-n="120">120봉</button><button data-n="250">250봉</button><button data-n="0">전체</button></div><div id="basis"></div></div>
+</section>
+<section class="card history"><div class="heading"><h2><i data-icon="history"></i>최근 매매 신호</h2><button id="log">전체 기록<i data-icon="chevron-right"></i></button></div><div id="rows"></div></section>
+</div>
+<aside>
+<section class="card" id="forecast">
+<div class="heading"><h2><i data-icon="radar"></i>방향 확률</h2><select id="horizon" aria-label="예측 기간"><option value="1">1봉 후</option><option selected value="5">5봉 후</option><option value="10">10봉 후</option></select></div>
+<div id="prediction"></div>
+</section>
+<section class="card" id="news">
+<div class="heading"><h2><i data-icon="newspaper"></i>뉴스 & 이벤트</h2><button id="allnews">더보기<i data-icon="chevron-right"></i></button></div>
+<div id="newsbrief"></div><div id="newslist">기사를 불러오는 중…</div>
+</section>
+</aside>
+</div>
+<footer><div>Yahoo Finance · Google 뉴스 &nbsp; / &nbsp; 시세 지연 가능 · 리서치용 모의 신호 · 실주문 미연결</div><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Lightweight Charts™ © 2026 TradingView, Inc.</a></footer>
+</main>
+<dialog id="dialog"><div class="heading"><h2 id="dialogTitle"></h2><button id="close" aria-label="닫기"><i data-icon="x"></i></button></div><div id="detail"></div></dialog>
+</body></html>
